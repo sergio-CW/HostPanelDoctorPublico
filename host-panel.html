@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clínica Premium - Panel Mejorado</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f5f7;
+  padding: 20px;
+}
+
+.header-premium {
+  width: 100%;
+  background-color: #1976d2; /* azul corporativo */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0; /* espacio superior e inferior */
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  letter-spacing: 1px;
+  font-family: 'Arial', sans-serif; /* profesional y limpio */
+}
+
+.header-main {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.header-subtitle {
+  display: block;
+  font-size: 1rem;
+  font-weight: 400;
+  margin-top: 5px;
+  color: #e0f0ff; /* azul más claro para el subtítulo */
+}
+
+/* Línea decorativa inferior */
+.header-divider {
+  width: 80%;
+  height: 3px;
+  background-color: #ffffff;
+  margin-top: 15px;
+  border-radius: 2px;
+  opacity: 0.7; /* un toque elegante y sutil */
+}
+
+
+
+.clinic-header {
+  width: 100%;
+  background-color: #fff;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  padding: 12px 0;
+  margin-bottom: 20px;
+}
+
+.header-inner {
+  width: 90%;
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clinic-name {
+  font-family: 'Poppins', Tahoma, Geneva, Verdana, sans‑serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #0a3d62;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.container-flex {
+  display: flex;
+  gap: 20px;                 /* espacio entre tarjetas */
+  width: 100%;               /* ocupa todo el ancho */
+  height: 90vh;              /* altura disponible */
+  justify-content: center;    /* centra horizontalmente */
+  align-items: center;        /* centra verticalmente */
+}
+
+
+
+/* ===== MAIN CARD PROFESIONAL ===== */
+/* MAIN CARD PROFESIONAL Y MINIMALISTA */
+.main-card {
+  flex: 0 0 45%;
+  background: #ffffff; /* fondo completamente blanco */
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.12); /* sombra suave */
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-family: 'Inter', sans-serif;
+  margin-top: 30px;
+}
+
+.main-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.main-card h2 {
+  font-weight: 500;
+  font-size: 2rem;
+  margin-bottom: 20px;
+  color: #f5f5f5;                  /* texto claro para contraste */
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  background-color: #2c3e50;       /* azul petróleo profesional */
+  padding: 12px 20px;              
+  border-radius: 15px;             
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  line-height: 1.2;
+}
+
+
+
+
+.main-card p {
+  display: flex;
+  align-items: center;      /* verticalmente centrado */
+  gap: 0.75rem;             /* espacio entre ícono, strong y dato */
+  font-weight: 500;
+  font-size: 1rem;
+  margin: 10px 0;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: #f4f7fb;      /* gris muy suave */
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
+  transition: background 0.2s ease;
+}
+
+.main-card p span {
+  flex: 1;                  /* ocupa todo el espacio restante */
+  text-align: left;          /* aseguramos que el dato quede alineado a la izquierda */
+}
+
+
+.main-card p:hover {
+  background: #eaf0fb; /* sutil efecto hover */
+}
+
+.main-card p i {
+  font-size: 1.25rem;
+  color: #1976d2; /* azul corporativo */
+}
+
+.btn-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  margin-top: 30px;
+}
+
+/* Border radius unificado y estilo general */
+.btn-next,
+.btn-main,
+.btn-secondary {
+  font-size: 1.1rem;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 12px; /* unificado */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* BOTONES ACTIVOS */
+
+/* Azul estilo Google/Apple */
+.btn-next {
+  background: linear-gradient(135deg, #1e88e5, #42a5f5);
+}
+
+/* Verde estilo Google/Apple */
+.btn-main {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+}
+
+/* Botón secundario gris suave estilo Apple */
+.btn-secondary {
+  background: #6c757d;
+}
+
+/* Hover: todos los botones activos */
+.btn-next:hover,
+.btn-main:hover,
+.btn-secondary:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* BOTONES DISABLED */
+.btn-next:disabled,
+.btn-main:disabled,
+.btn-secondary:disabled {
+  background: #c0c0c0 !important; /* gris claro */
+  color: #6c757d;                /* texto gris oscuro */
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+
+/* FLASH ANIMATION */
+.flash {
+  animation: callFlash 1.5s ease-in-out forwards;
+}
+
+@keyframes callFlash {
+  0% {
+    background-color: #ffc107;
+    transform: scale(1);
+  }
+  30% {
+    background-color: #ffeb3b;
+    transform: scale(1.12);
+  }
+  60% {
+    background-color: #ffc107;
+    transform: scale(1.08);
+  }
+  100% {
+    background-color: inherit;
+    transform: scale(1);
+  }
+}
+
+
+#patientName:empty,
+#patientName:contains("SIN PACIENTE") {
+  background: linear-gradient(135deg, #9ea7b3, #7d8794);
+}
+
+
+.btn-recall {
+  width: 80px;
+  height: 80px;
+  border-radius: 12%;
+  border: none;
+  background-color: #ffc107; 
+  color: black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.btn-recall:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+
+/* Reloj */
+#currentClock {
+  margin-top: 15px;
+  text-align: center;
+  font-weight: 600;
+  color: #0a3d62;
+  font-size: 1rem;
+}
+
+
+/* Tarjeta Espera */
+.queue-card, .attended-card {
+  flex: 0 0 45%; /* quizá puedes aumentar al 30% o 35% para más presencia */
+  background: #ffffff; /* fondo completamente blanco */
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  padding: 30px 25px;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  font-family: 'Poppins';
+    text-align: center;
+	    margin-top: 30px; /* espacio inferior del header antes del contenido */
+
+}
+.queue-card:hover, .attended-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+.queue-card h4, .attended-card h4 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+    text-align: center; /* lo centramos */
+}
+
+.attended-card .attended-item {
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #0D6EFD; 
+  border-left: 4px solid #e7f0ff; 
+  border-radius: 12px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+  color: #FFFFFF; /* texto del item en azul principal */
+}
+
+/* Estilo de cada paciente en espera */
+.queue-card .queue-item {
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  background: #f0f4f8;           /* gris muy suave de fondo */
+  border-left: 4px solid #1976d2; /* azul corporativo como acento */
+  color: #0a3d62;                 /* texto principal azul oscuro */
+  border-radius: 12px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* sombra interna ligera */
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Contenedor de lista con scroll */
+.queue-card #queueList {
+  flex: 1 1 auto;
+  max-height: 600px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding-right: 5px;
+}
+
+/* Scrollbar discreto y profesional */
+.queue-card #queueList::-webkit-scrollbar {
+  width: 8px;
+}
+
+.queue-card #queueList::-webkit-scrollbar-track {
+  background: #e8ebf0;  /* gris neutro suave */
+  border-radius: 8px;
+}
+
+.queue-card #queueList::-webkit-scrollbar-thumb {
+  background: #1976d2;  /* azul corporativo */
+  border-radius: 8px;
+}
+
+/* Información secundaria dentro de cada item */
+.queue-card .queue-item span {
+  font-weight: 400;
+  font-size: 0.9rem;
+  opacity: 0.8; /* más sutil */
+}
+
+
+.queue-item {
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Estados de espera */
+.queue-item.waiting-normal {
+  background-color: #e0f2ff;
+  color: #0a3d62;
+  border-left: 4px solid #0a3d62;
+}
+
+.queue-item.waiting-medium {
+  background-color: #fff4e0;
+  color: #b35f00;
+  border-left: 4px solid #b35f00;
+}
+
+.queue-item.urgent {
+  background-color: #fde0e0;
+  color: #b30000;
+  border-left: 4px solid #b30000;
+}
+
+
+
+.wait-time {
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+
+/* Contadores */
+.attended-counter, .avg-wait, .avg-attention {
+  margin-top: 10px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 10px;
+  text-align: center;
+  color: #fff;
+}
+.attended-counter { background-color: #1976d2; }
+.avg-wait { background-color: #dc3545; margin-top:5px; }
+.avg-attention { background-color: #28a745; margin-top:5px; }
+
+/* Animación burbuja */
+@keyframes bubbleIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.attended-card {
+  position: relative; /* para asegurar contención */
+  overflow: hidden;   /* evitar que el contenido se se salga */
+  display: flex;
+  flex-direction: column;
+}
+
+.attended-card #attendedList {
+  flex: 1 1 auto;        /* que crezca hasta llenar el espacio disponible */
+  max-height: 300px;     /* límite de altura (ajusta según tu layout) */
+  overflow-y: auto;      /* barra de scroll si hay más items */
+  margin-bottom: 12px;   /* espacio antes de los botones */
+}
+.attended-card button {
+  align-self: center;    /* centrar los botones */
+  width: 80%;            /* ancho acorde */
+  max-width: 200px;
+}
+.mini-card {
+  width: 120px;
+  cursor: default;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.mini-card h6 {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.mini-card div {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+#attendedList {
+  margin-top: 1rem;
+}
+
+h4 {
+  font-family: 'Playfair Display', serif; /* tipografía elegante */
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #0a3d62; /* azul profundo */
+  text-transform: uppercase;
+  letter-spacing: 2px;
+
+  /* sombra sutil para profundidad */
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+
+  border-bottom: 2px solid #3498db; /* línea fina azul */
+  padding-bottom: 0.3rem;
+  margin-bottom: 1rem;
+}
+
+/* ===== Tarjeta de estadísticas ===== */
+.stats-card {
+  border: 1px solid #dee2e6;
+  border-radius: 15px;
+}
+
+.stat-box h6 {
+  font-weight: 600;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-box h4 {
+  font-weight: 800;
+  margin: 0;
+}
+
+/* ===== Fila inferior (estadísticas + gráficos) ===== */
+.stats-row {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.stats-card, .chart-card {
+  min-width: 350px;
+}
+
+.stat-box h6 {
+  font-weight: 600;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.stat-box h4 {
+  font-weight: 800;
+  margin: 0;
+}
+
+.chart-card canvas {
+  width: 100%;
+}
+
+#chartViewMode {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.pro-card {
+  width: 95vw;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+}
+.pro-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+.subcard {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.subcard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.hidden {
+  display: none !important; /* fuerza que se oculte, aunque haya reglas previas */
+}
+
+
+/* Modal general */
+.modal-content {
+  background: #ffffff; /* fondo blanco */
+  color: #2c3e50;      /* texto azul oscuro profesional */
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+  border: none;
+}
+
+/* Cabecera */
+.modal-header {
+  position: relative;
+  justify-content: center;
+  border-bottom: 1px solid #e5e9ef;
+}
+
+.modal-title {
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: #0a3d62;
+  letter-spacing: 1px;
+  text-align: center;
+  flex: 1;
+}
+
+/* Botón close tipo Windows */
+.modal-header .btn-close {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+
+  width: 34px;
+  height: 34px;
+  padding: 0;
+
+  background: #dc3545; /* rojo Windows */
+  border-radius: 6px;
+  opacity: 1;
+
+  background-image: none;
+}
+
+/* Cruz blanca */
+.modal-header .btn-close::before {
+  content: "✕";
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 34px;
+  text-align: center;
+  display: block;
+}
+
+/* Hover profesional */
+.modal-header .btn-close:hover {
+  background: #b02a37;
+}
+
+
+
+/* Cuerpo del modal */
+.modal-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #2c3e50; /* texto profesional */
+  padding: 15px 0;
+}
+
+/* Contenedores internos de datos */
+.modal-body p {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+  padding: 12px 15px;
+  background: #f4f7fb; /* gris muy suave */
+  border-left: 4px solid #3498db; /* acento azul */
+  border-radius: 10px;
+}
+
+/* Iconos dentro del modal */
+.modal-body i {
+  color: #3498db;
+  font-size: 1.2rem;
+}
+
+/* Resaltar títulos */
+.modal-body strong {
+  min-width: 120px; /* espacio fijo para alinear valores */
+  font-weight: 600;
+  color: #0a3d62;
+}
+
+/* Botón en el modal (si necesitas alguno) */
+.modal-footer .btn {
+  border-radius: 12px;
+  padding: 10px 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.modal-footer .btn-primary {
+  background: #3498db;
+  border: none;
+}
+
+.modal-footer .btn-primary:hover {
+  background: #2980b9;
+}
+
+.modal-footer .btn-secondary {
+  background: #7f8c8d;
+  border: none;
+}
+
+.modal-footer .btn-secondary:hover {
+  background: #95a5a6;
+}
+
+.chart-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #334155;
+  letter-spacing: 0.8px;
+  margin-bottom: 10px;
+}
+
+
+/* Línea decorativa sutil */
+.chart-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 3px;
+  background: #1976d2; /* azul corporativo */
+  border-radius: 2px;
+  margin: 6px auto 0;
+  opacity: 0.85;
+}
+
+#patientCall {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+/* Estilo para títulos principales */
+.panel-title {
+    display: inline-block;
+    background: #e3f2fd;  /* azul muy suave */
+    color: #0d47a1;       /* azul oscuro para contraste */
+    font-weight: 700;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.8rem;
+    padding: 0.6rem 1rem;
+    border-radius: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin: 0 auto 1rem auto; /* centrado horizontal */
+}
+
+/* Hover suave */
+.panel-title:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* Estilo para subtítulos / badges secundarios */
+.panel-subtitle {
+    display: inline-block;
+    background: #2c3e50;  /* gris azulado neutro */
+	color: #fff;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    padding: 0.7rem 4rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    letter-spacing: 0.8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin: 0.3rem auto;
+}
+
+
+/* Centrado general en la card */
+.card {
+    text-align: center;
+    padding: 1rem;
+}
+
+.panel-title-badge {
+  display: inline-block;
+  background: #1f2328;
+  color: #ffffff;
+  font-weight: 500;
+  font-family: 'Inter', 'Roboto', sans-serif;
+  font-size: 1.8rem;
+  padding: 0.65rem 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15); /* sombra más suave y premium */
+  letter-spacing: 0.5px;
+  transition: all 0.25s ease; /* transición para hover */
+  cursor: default;
+}
+
+
+/* Efecto pulsante sutil para atención */
+.panel-title-badge.flash {
+  animation: badgeFlash 1.5s ease-in-out;
+}
+
+@keyframes badgeFlash {
+  0% { transform: scale(1); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  50% { transform: scale(1.08); box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+  100% { transform: scale(1); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+}
+
+
+
+.panel-separator {
+    border: 0;
+    height: 3px;
+    background: linear-gradient(to right, #0a3d62, #1976d2);
+    border-radius: 2px;
+    margin: 0 auto 2rem auto; /* centrado y con espacio inferior */
+    width: 60%; /* ajustable */
+}
+
+.sub-panel-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffc107, #ffb300); /* amarillo tipo warning profesional */
+    color: #212529; /* texto oscuro para contraste */
+    font-weight: 600;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.2rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 1.2rem;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+    letter-spacing: 0.4px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sub-panel-badge:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+}
+
+.card-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.minicard { background: #1976d2; color: #fff; padding: 15px; border-radius: 8px; flex: 1; display: flex; align-items: center; justify-content: space-between; cursor: pointer; min-width: 150px; }
+.minicard.green { background: #198754; }
+.minicard.yellow { background: #ffc107; color: #333; }
+.minicard.red { background: #dc3545; }
+.minicard i { font-size: 1.5rem; margin-right: 10px; }	
+
+/* Card gris que englobará las dos minicards principales */
+.highlight-card {
+  background-color: #f4f4f4; /* gris clarito */
+  border-radius: 15px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Minicards grandes */
+.big-minicard {
+  flex: 0 0 45%; /* ocupan aproximadamente la mitad de la fila */
+  height: 150px; /* doble de altura que las normales */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: #1976d2; /* azul para Total Atendidos */
+  color: white; /* texto blanco */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+/* Card roja mantiene el color original */
+.big-minicard.red {
+  background-color: #d32f2f;
+}
+
+/* Contador grande y visible */
+.big-counter {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-top: 10px;
+  color: white; /* contador en blanco */
+  text-align: center;
+}
+
+/* Íconos en blanco también */
+.big-minicard i {
+  font-size: 1.8rem;
+  margin-bottom: 5px;
+  color: white;
+}
+
+/* ===== CARD DERECHA ===== */
+.main-card h5 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+  color: #2c3e50;               /* azul oscuro elegante */
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #1976d2, #0d6efd);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Card gris que engloba minicards grandes */
+.stats-big-card {
+  background: #f8f9fa; /* gris clarito profesional */
+  border-radius: 15px;
+  padding: 15px;
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* Minicards grandes */
+.minicard.big {
+  flex: 1;
+  border-radius: 12px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.minicard.big:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.12);
+}
+
+/* Contador gigante dentro de minicards */
+.minicard.big div#statTotal,
+.minicard.big div#statQueue {
+  font-size: 3rem;
+  font-weight: bold;
+}
+
+/* Icono grande */
+.minicard.big i {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* Otras minicards debajo */
+.d-flex.flex-wrap.gap-3.justify-content-center.mt-3 .minicard,
+.d-flex.flex-wrap.gap-3.justify-content-center.mt-3 .btn {
+  flex: 1 1 45%;
+  min-width: 120px;
+  border-radius: 12px;
+  padding: 15px;
+  font-size: 0.95rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.d-flex.flex-wrap.gap-3.justify-content-center.mt-3 .minicard:hover,
+.d-flex.flex-wrap.gap-3.justify-content-center.mt-3 .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Última actualización */
+.btn.btn-secondary.mini-card div {
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.premium-card-compact {
+  border-radius: 12px;
+  padding: 14px 10px;
+  min-height: 110px;              /* 🔑 clave para igualar alturas */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.premium-card-compact:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.premium-card-compact .icon {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.premium-card-compact .title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: #fff;
+}
+
+.premium-card-compact .value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+}
+
+.premium-card-compact.yellow {
+  background: linear-gradient(145deg, #ffc107, #ffca2c);
+}
+
+.premium-card-compact.blue {
+  background: linear-gradient(145deg, #1976d2, #1e88e5);
+}
+
+.premium-card-compact.red {
+  background: linear-gradient(145deg, #dc3545, #e4606d);
+}
+
+.premium-card-compact.green {
+  background: linear-gradient(145deg, #198754, #20c997);
+}
+
+
+.clinical-card {
+  background: #eef3f8;
+  border-radius: 14px;
+  padding: 14px 10px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border: 2px solid #5f6b7a;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.clinical-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+/* Icono */
+.clinical-card .icon {
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+  color: #1976d2;                 /* azul sanitario */
+}
+
+/* Título */
+.clinical-card .title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #5f6b7a;
+  margin-bottom: 4px;
+}
+
+/* Valor */
+.clinical-card .value {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #1f2933;                 /* texto fuerte */
+  font-family: 'Poppins', sans-serif;
+}
+
+.clinical-card.important {
+  background: #eef3f8;
+  border: 2px solid #1976d2;
+}
+
+.clinical-card.important .value {
+  font-size: 2rem;
+  color: #1976d2;
+}
+
+.clinical-card.graphite {
+  background: #1f2328;
+  border-radius: 14px;
+  padding: 14px 10px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+  border: 1px solid #343a40;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+.clinical-card.graphite .title {
+  color: #adb5bd;
+}
+
+.clinical-card.graphite .value {
+  color: #f8f9fa;
+}
+
+.clinical-card.graphite .icon {
+  color: #9ecbff;
+}
+
+.clinical-card.midnight {
+  background: linear-gradient(145deg, #1f2a44, #162033);
+  border-radius: 14px;
+  padding: 14px 10px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  border: 1px solid #2e3b55;
+  transition: box-shadow .2s ease, transform .2s ease;
+}
+
+/* Texto */
+.clinical-card.midnight .title {
+  color: #c9d4e3;
+}
+
+.clinical-card.midnight .value {
+  color: #ffffff;
+}
+
+.clinical-card.midnight .icon {
+  color: #6fb1ff;
+}
+
+
+.patient-header {
+  font-size: 2.2rem;
+  font-weight: 600;
+  text-align: center;
+  color: #ffffff;
+  background: linear-gradient(135deg, #1e3a5f, #2c4d77);
+  padding: 18px 20px;
+  border-radius: 16px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  margin-bottom: 25px;
+}
+
+.info-row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  background: #f4f7fb;
+  border-radius: 14px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,.06);
+  font-size: 0.95rem;
+}
+
+.info-row i {
+  font-size: 1.3rem;
+  color: #1e88e5;
+}
+
+.info-row .label {
+  font-weight: 500;
+  color: #5f6b7a;
+}
+
+.info-row .value {
+  font-weight: 600;
+  color: #1e3a5f;
+}
+
+.info-row.highlight {
+  background: #e8f1ff;
+  border-left: 5px solid #1e88e5;
+}
+
+/* Card dinámica debajo de las minicards */
+.dynamic-card {
+  width: 90%;                     /* 90% de ancho */
+  margin: 15px auto;              /* Centrada horizontalmente */
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+
+}
+
+.dynamic-card.hidden {
+  display: none;
+}
+
+.dynamic-card-header {
+  display: flex;
+  justify-content: center;  /* centra el contenido principal */
+  align-items: center;      /* centra verticalmente */
+  position: relative;       /* para que el botón pueda posicionarse */
+  font-weight: 600;
+  font-size: 1.1rem;
+  background-color: #1f2328;
+  color: #fff;
+  border-bottom: 4px solid #ccc;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  padding: 12px 0; 
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;          /* a la derecha del header */
+  top: 50%;
+  transform: translateY(-50%); /* centrado verticalmente */
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.close-btn:hover {
+  color: #ff4d4f;       /* rojo suave al pasar el mouse */
+}
+
+
+.dynamic-card-body table th,
+.dynamic-card-body table td {
+  padding: 8px 12px;
+  text-align: center;  
+  vertical-align: middle;
+}
+
+.dynamic-card-body table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dynamic-card-body th {
+  background: #1f2328;  /* Azul oscuro del header principal */
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dynamic-card-body td {
+  text-align: center;
+  padding: 8px 12px;
+  vertical-align: middle;
+}
+
+.dynamic-card-body tr:nth-child(even) {
+  background: #f9f9f9; /* filas alternadas suaves */
+}
+
+.dynamic-card-body tr:hover {
+  background: rgba(30, 58, 95, 0.08);
+
+
+</style>
+</head>
+<body>
+
+
+<!-- HEADER PREMIUM -->
+<header class="header-premium">
+  <div class="header-main">
+    Clínica Universitaria Rey Juan Carlos
+    <span class="header-subtitle">Odontología y Salud Dental</span>
+  </div>
+  <div class="header-divider"></div>
+</header>
+
+<!-- <header class="clinic-header"> -->
+  <!-- <div class="header-inner"> -->
+    <!-- <i class="bi bi-hospital me-2" style="font-size:1.6rem; color:#1976d2;"></i> -->
+    <!-- <span class="clinic-name">Clínica Premium</span> -->
+  <!-- </div> -->
+<!-- </header> -->
+
+<div class="container-flex">
+  <!-- Tarjeta Principal -->
+<div class="main-card" id="mainCard">
+<h2 id="patientName" class="patient-header">
+  SIN PACIENTE
+</h2>
+
+
+<p class="info-row">
+  <i class="bi bi-person"></i>
+  <span class="label">DNI</span>
+  <span id="patientDNI" class="value">-</span>
+</p>
+
+<p class="info-row">
+  <i class="bi bi-clipboard"></i>
+  <span class="label">Especialidad</span>
+  <span id="patientSpecialty" class="value">-</span>
+</p>
+
+<p class="info-row">
+  <i class="bi bi-calendar-check"></i>
+  <span class="label">Hora cita</span>
+  <span id="patientAppointment" class="value">-</span>
+</p>
+
+<p class="info-row">
+  <i class="bi bi-bell"></i>
+  <span class="label">Hora llamada</span>
+  <span id="patientCall" class="value">-</span>
+</p>
+
+  <!-- <p><i class="bi bi-check2-circle me-2"></i><strong>Hora finalización:</strong> <span id="patientEnd">-</span></p> -->
+  <p class="hidden"><i class="bi bi-check2-circle me-2"></i><strong>Hora finalización:</strong> <span id="patientEnd">-</span></p>
+
+
+<div class="btn-container">
+  <button class="btn-next" id="nextBtn">
+    <i class="bi bi-arrow-right-circle me-2"></i>
+    Llamar siguiente
+  </button>
+
+  <button class="btn-main" id="finishBtn">
+    <i class="bi bi-check-circle me-2"></i>
+    Finalizar
+  </button>
+
+  <button class="btn-recall" id="recallBtn" title="Rellamar paciente">
+    <i class="bi bi-volume-up"></i>
+  </button>
+</div>
+
+  <!-- <div class="btn-container"> -->
+    <!-- <button class="btn-next" id="nextBtn"> -->
+      <!-- <i class="bi bi-arrow-right-circle me-2" style="font-size:1.8rem;"></i> -->
+      <!-- Llamar siguiente -->
+    <!-- </button> -->
+    <!-- <button class="btn-main" id="finishBtn"> -->
+      <!-- <i class="bi bi-check-circle me-2" style="font-size:1.8rem;"></i> -->
+      <!-- Finalizar -->
+    <!-- </button> -->
+  <!-- </div> -->
+  <!-- <p style="text-align:center; font-weight:bold; font-size:1rem;"> -->
+    <!-- 🕒 <span id="currentClock">--:--:--</span> -->
+  <!-- </p> -->
+
+<p class="hidden" style="text-align:center; font-weight:bold; font-size:1rem;">
+  🕒 <span id="currentClock">--:--:--</span>
+</p>
+
+</div>
+
+<!-- Tarjeta Atendidos -->
+<div class="main-card">
+
+  <h5>ESTADÍSTICAS & PACIENTES</h5>
+
+  <!-- Card gris con minicards grandes -->
+  <div class="stats-big-card" style="background:#f0f0f0; border-radius:15px; padding:15px; display:flex; gap:15px; justify-content:space-between;">
+    
+    <div class="minicard big" style="flex:1; background:#1976d2; color:white; text-align:center; padding:25px; border-radius:12px;">
+      <div><i class="bi bi-people-fill" style="font-size:1.5rem;"></i><br>Total atendidos</div>
+      <div id="statTotal" style="font-size:2.5rem; font-weight:bold;">0</div>
+    </div>
+
+    <div class="minicard big red" style="flex:1; background:#dc3545; color:white; text-align:center; padding:25px; border-radius:12px;">
+      <div><i class="bi bi-hourglass-split" style="font-size:1.5rem;"></i><br>En espera</div>
+      <div id="statQueue" style="font-size:2.5rem; font-weight:bold;">0</div>
+    </div>
+  </div>
+
+  <!-- Otras minicards debajo -->
+  <div class="d-flex flex-wrap gap-3 justify-content-center mt-3">
+  
+    <div class="stats-big-card" style="background:#f0f0f0; border-radius:15px; padding:15px; display:flex; gap:15px; justify-content:space-between;">
+
+<!-- <div class="minicard yellow text-center premium-card-compact"> -->
+<div class="minicard clinical-card midnight">
+  <div class="icon"><i class="bi bi-clock-history"></i></div>
+  <div class="title">Espera Medio</div>
+  <div class="value" id="statAvgWait">0:00</div>
+</div>
+
+<!-- <div class="minicard red text-center premium-card-compact"> -->
+<div class="minicard clinical-card graphite">
+  <div class="icon"><i class="bi bi-clock-history"></i></div>
+  <div class="title">Máx. Espera</div>
+  <div class="value" id="statMaxWait">0:00</div>
+</div>
+
+<!-- <div class="minicard blue text-center premium-card-compact"> -->
+<div class="minicard clinical-card">
+  <div class="icon"><i class="bi bi-clock-history"></i></div>
+  <div class="title">Promedio Atención</div>
+  <div class="value" id="statAvgAttention">0:00</div>
+</div>
+
+<!-- <div class="minicard green text-center premium-card-compact"> -->
+<div class="minicard clinical-card">
+  <div class="icon"><i class="bi bi-clock-history"></i></div>
+  <div class="title">Máx. Atención</div>
+  <div class="value" id="statMaxAttention">0:00</div>
+</div>
+
+
+    <!-- <div class="btn btn-danger mini-card text-center p-3"> -->
+      <!-- <h6>Máx. Espera</h6> -->
+      <!-- <div id="statMaxWait">0:00</div> -->
+    <!-- </div> -->
+
+    <!-- <div class="btn btn-warning mini-card text-center p-3"> -->
+      <!-- <h6>Prom. Atención</h6> -->
+      <!-- <div id="statAvgAttention">0:00</div> -->
+    <!-- </div> -->
+
+    <!-- <div class="btn btn-info mini-card text-center p-3"> -->
+      <!-- <h6>Máx. Atención</h6> -->
+      <!-- <div id="statMaxAttention">0:00</div> -->
+    <!-- </div> -->
+  </div>
+
+	
+
+    <!-- Hidden: mantenemos para modal -->
+    <div class="hidden" class="btn btn-secondary mini-card text-center p-3">
+      <h6>Última Act.</h6>
+      <div id="statLastUpdate">--:--:--</div>
+    </div>
+
+  </div>
+
+  <!-- Lista de pacientes atendidos (oculta, modal ya) -->
+  <div class="hidden" id="attendedList"></div>
+
+  <!-- Botones Ver más/menos -->
+  <button id="showMoreBtn" class="hidden btn btn-secondary mt-3">Ver más pacientes</button>
+  <button id="showLessBtn" class="hidden btn btn-secondary mt-2" style="display:none;">Ver menos</button>
+
+  <!-- Lista cola de espera -->
+  <div class="hidden" id="queueList"></div>
+
+</div>
+
+
+
+
+
+
+</div>
+
+<!-- CARD DINÁMICA DEBAJO DE LAS MINICARDS -->
+<div id="dynamicCard" class="dynamic-card hidden">
+  <div class="dynamic-card-header">
+    <h5 id="dynamicCardTitle">Lista de Pacientes</h5>
+    <button id="closeDynamicCard" class="close-btn">x</button>
+  </div>
+  <div class="dynamic-card-body">
+    <table class="table table-sm table-striped table-hover">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>DNI</th>
+          <th>Hora Cita</th>
+          <th>Hora Llamada</th>
+          <th>Hora Fin</th>
+        </tr>
+      </thead>
+      <tbody id="dynamicCardTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+
+
+
+<!-- <button onclick="showDynamicCard('attended')">Atendidos</button> -->
+<!-- <button onclick="showDynamicCard('queue')">En espera</button> -->
+
+
+<!-- </div> -->
+
+<!-- ==================== TARJETA UNIFICADA DE GRÁFICOS ==================== -->
+<div class="pro-card mt-5 mx-auto p-3 shadow-lg text-center" style="width:95vw; max-width:1600px;">
+<h3 class="panel-title-badge text-center text-uppercase">
+    📊 Panel Visual de Actividad
+</h3>
+
+<hr class="panel-separator">
+
+
+  <div class="d-flex flex-row flex-wrap justify-content-center gap-3">
+
+    <!-- Subcard izquierda: Evolución vertical -->
+    <div class="subcard d-flex flex-column p-3 bg-white rounded-4 shadow-sm" 
+         style="flex: 0 0 50%; min-width:300px; gap:15px;">
+      
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
+		<h6 class="chart-title">Evolución de Espera</h6>		
+        <canvas id="chartWait" height="280" style="width:100%;"></canvas>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; margin-top: 30px;">
+        <h6 class="chart-title">Evolución de Atención</h6>
+        <canvas id="chartAttention" height="280" style="width:100%;"></canvas>
+      </div>
+
+    </div>
+
+    <!-- Subcard derecha: Comparativa avanzada -->
+    <div class="subcard d-flex flex-column p-3 bg-white rounded-4 shadow-sm" 
+         style="flex: 0 0 45%; min-width:300px; height:750px;">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <h6 class="chart-title">Comparativa Avanzada</h6>
+        <select id="chartViewMode" class="form-select w-auto">
+          <option value="specialty" selected>Por Especialidad</option>
+          <option value="hour">Por Hora</option>
+        </select>
+      </div>
+      <canvas id="chartAdvanced" height="620" style="width:100%;"></canvas>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Modal Detalles -->
+<div class="modal fade" id="detailsModal" tabindex="-1" aria-labelledby="detailsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="detailsModalLabel">Detalles del paciente</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- Modal En espera 
+<div class="modal fade" id="modalQueue" tabindex="-1" aria-labelledby="modalQueueLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalQueueLabel">Pacientes en espera</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalQueueBody"></div>
+    </div>
+  </div>
+</div>-->
+
+<!-- Modal En Espera -->
+<div class="modal fade" id="modalQueue" tabindex="-1" aria-labelledby="modalQueueLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalQueueLabel">Pacientes en espera</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+      <div class="modal-body" id="modalQueueBody">
+        <!-- Aquí se rellenará con la función fillSimpleModal -->
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+<!-- Modal Atendidos -->
+<div class="modal fade" id="modalAttended" tabindex="-1" aria-labelledby="modalAttendedLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalAttendedLabel">Pacientes atendidos hoy</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalAttendedBody"></div>
+    </div>
+  </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const queueList = document.getElementById('queueList');
+const attendedList = document.getElementById('attendedList');
+const patientNameEl = document.getElementById('patientName');
+const patientDNIEl = document.getElementById('patientDNI');
+const patientSpecialtyEl = document.getElementById('patientSpecialty');
+const patientAppointmentEl = document.getElementById('patientAppointment');
+const patientCallEl = document.getElementById('patientCall');
+const patientEndEl = document.getElementById('patientEnd');
+const currentClock = document.getElementById('currentClock');
+
+const nextBtn = document.getElementById('nextBtn');
+const finishBtn = document.getElementById('finishBtn');
+const recallBtn = document.getElementById('recallBtn');
+
+const totalMinicard = document.querySelector('.minicard #statTotal');
+const modal = new bootstrap.Modal(document.getElementById('detailsModal'));
+const modalBody = document.getElementById('modalBody');
+
+let queue = [];
+let attended = [];
+let currentPatient = null;
+recallBtn.disabled = true;
+
+// ==================== UTILIDADES ====================
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60);
+  const secs = seconds % 60;
+  return `${mins}:${secs.toString().padStart(2, '0')}`;
+}
+
+function speakPatient(patient) {
+  const msg = new SpeechSynthesisUtterance(
+    `Paciente ${patient.name} ${patient.surname}, por favor acercarse`
+  );
+  msg.lang = 'es-ES';
+  speechSynthesis.speak(msg);
+}
+
+// ==================== PACIENTES ====================
+function generatePatient(id) {
+  const specialties = ['Medicina General', 'Pediatría', 'Cardiología', 'Dermatología', 'Odontología'];
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2, '0');
+  const m = now.getMinutes().toString().padStart(2, '0');
+  
+  return {
+    id,
+    name: `Paciente${id}`,
+    surname: `Apellido${id}`,
+    dni: `DNI${1000 + id}`,
+    appointmentTime: `${h}:${m}`,
+    specialty: specialties[Math.floor(Math.random() * specialties.length)],
+    entryTimestamp: Date.now()
+  };
+}
+
+function addToQueue(patient) {
+  patient.entryTimestamp = Date.now();
+  queue.push(patient);
+  renderQueue();
+  updateQueueCount();
+}
+
+// ==================== RENDER COLA ====================
+function renderQueue() {
+  const now = Date.now();
+  queueList.innerHTML = '';
+  
+  queue.forEach(p => {
+    const div = document.createElement('div');
+    div.classList.add('queue-item');
+    div.textContent = `${p.name} ${p.surname}`;
+    
+    const waitSeconds = Math.round((now - p.entryTimestamp) / 1000);
+    div.classList.remove('waiting-normal', 'waiting-medium', 'urgent');
+
+    if (waitSeconds < 60) div.classList.add('waiting-normal');
+    else if (waitSeconds < 120) div.classList.add('waiting-medium');
+    else div.classList.add('urgent');
+
+    const span = document.createElement('span');
+    span.classList.add('wait-time');
+    span.textContent = formatTime(waitSeconds);
+    div.appendChild(span);
+    
+    queueList.appendChild(div);
+  });
+}
+
+function updateQueueCount() {
+  document.getElementById('statQueue').textContent = queue.length;
+}
+
+// ==================== ATENCIÓN ====================
+nextBtn.onclick = () => {
+  if (currentPatient || queue.length === 0) return;
+
+  currentPatient = queue.shift();
+  updateQueueCount();
+
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+
+  currentPatient.callTime = `${h}:${m}`;
+  currentPatient.waitTime = Math.round((Date.now() - currentPatient.entryTimestamp)/1000);
+  currentPatient.startTimestamp = Date.now();
+
+  patientNameEl.textContent = currentPatient.name;
+  patientDNIEl.textContent = currentPatient.dni;
+  patientSpecialtyEl.textContent = currentPatient.specialty;
+  patientAppointmentEl.textContent = currentPatient.appointmentTime;
+  patientCallEl.textContent = currentPatient.callTime;
+  patientEndEl.textContent = '-';
+
+  nextBtn.disabled = true;
+  finishBtn.disabled = false;
+  recallBtn.disabled = false;
+
+  renderQueue();
+};
+
+finishBtn.onclick = () => {
+  if (!currentPatient) return;
+
+  const endTimestamp = Date.now();
+  const now = new Date();
+  const h = now.getHours().toString().padStart(2,'0');
+  const m = now.getMinutes().toString().padStart(2,'0');
+
+  currentPatient.endTime = `${h}:${m}`;
+  currentPatient.attentionTime = Math.round((endTimestamp - currentPatient.startTimestamp)/1000);
+
+  attended.push(currentPatient);
+  renderAttended();
+  updateStats();
+  updateCharts();
+  updateAdvancedChart();
+
+  currentPatient = null;
+
+  patientNameEl.textContent = 'SIN PACIENTE';
+  patientDNIEl.textContent = '-';
+  patientSpecialtyEl.textContent = '-';
+  patientAppointmentEl.textContent = '-';
+  patientCallEl.textContent = '-';
+  patientEndEl.textContent = '-';
+
+  nextBtn.disabled = false;
+  finishBtn.disabled = true;
+  recallBtn.disabled = true;
+};
+
+recallBtn.onclick = () => {
+  if (!currentPatient) return;
+  speakPatient(currentPatient);
+
+  patientCallEl.classList.remove('flash');
+  void patientCallEl.offsetWidth; 
+  patientCallEl.classList.add('flash');
+};
+
+// ==================== MODALES ====================
+function showDetails(patient) {
+  modalBody.innerHTML = `
+    <p><strong>Nombre:</strong> ${patient.name} ${patient.surname}</p>
+    <p><strong>DNI:</strong> ${patient.dni}</p>
+    <p><strong>Hora llamada:</strong> ${patient.callTime}</p>
+    <p><strong>Hora fin:</strong> ${patient.endTime}</p>
+    <p><strong>Tiempo de atención:</strong> ${formatTime(patient.attentionTime)}</p>
+    <p><strong>Tiempo de espera:</strong> ${formatTime(patient.waitTime)}</p>
+  `;
+  modal.show();
+}
+
+function fillSimpleModal(bodyId, list, emptyText='No hay elementos') {
+  const body = document.getElementById(bodyId);
+  body.innerHTML = '';
+  if (!list || list.length===0) {
+    body.innerHTML = `<p>${emptyText}</p>`;
+    return;
+  }
+
+  list.forEach(p => {
+    const el = document.createElement('div');
+    el.classList.add('attended-item-modal');
+    el.innerHTML = `
+      <strong>${p.name} ${p.surname}</strong> - ${p.specialty} <br>
+      Hora llamada: ${p.callTime || '-'} <br>
+      Hora fin: ${p.endTime || '-'} <br>
+      Tiempo de espera: ${formatTime(p.waitTime || 0)} <br>
+      Tiempo de atención: ${formatTime(p.attentionTime || 0)}
+      <hr>
+    `;
+    body.appendChild(el);
+  });
+}
+
+totalMinicard.addEventListener('click', () => {
+  fillSimpleModal('modalTotalBody', attended, 'No hay pacientes atendidos');
+  new bootstrap.Modal(document.getElementById('modalTotal')).show();
+});
+
+// ==================== PACIENTES ATENDIDOS ====================
+const numToShow = 4;
+function renderAttended(showAll=false) {
+  attendedList.innerHTML = '';
+  const total = attended.length;
+  const startIndex = total>numToShow && !showAll ? total-numToShow : 0;
+  const listToRender = attended.slice(startIndex);
+
+  listToRender.forEach(p => {
+    const div = document.createElement('div');
+    div.className='attended-item';
+    div.textContent = `${p.name} ${p.surname}`;
+    div.onclick = ()=>showDetails(p);
+    attendedList.appendChild(div);
+  });
+
+  document.getElementById('showMoreBtn').style.display = total>numToShow && !showAll ? 'inline-block' : 'none';
+  document.getElementById('showLessBtn').style.display = showAll && total>numToShow ? 'inline-block' : 'none';
+
+  updateStats();
+  updateCharts();
+  updateAdvancedChart();
+}
+
+document.getElementById('showMoreBtn').onclick = ()=>renderAttended(true);
+document.getElementById('showLessBtn').onclick = ()=>renderAttended(false);
+
+// ==================== RELOJ ====================
+function updateClock() {
+  const now = new Date();
+  currentClock.textContent = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ==================== ESTADÍSTICAS ====================
+function updateStats() {
+  if(attended.length===0){
+    ['statTotal','statAvgWait','statAvgAttention','statMaxWait','statMaxAttention'].forEach(id=>{
+      document.getElementById(id).textContent = id==='statTotal'?'0':'0:00';
+    });
+    document.getElementById('statLastUpdate').textContent='--:--';
+    return;
+  }
+
+  const total = attended.length;
+  const avgWait = attended.reduce((a,p)=>a+(p.waitTime||0),0)/total;
+  const avgAttention = attended.reduce((a,p)=>a+(p.attentionTime||0),0)/total;
+  const maxWait = Math.max(...attended.map(p=>p.waitTime||0));
+  const maxAttention = Math.max(...attended.map(p=>p.attentionTime||0));
+  const now = new Date();
+  const formattedTime24 = `${now.getHours().toString().padStart(2,'0')}:${now.getMinutes().toString().padStart(2,'0')}`;
+
+  document.getElementById('statTotal').textContent=total;
+  document.getElementById('statAvgWait').textContent=formatTime(Math.round(avgWait));
+  document.getElementById('statAvgAttention').textContent=formatTime(Math.round(avgAttention));
+  document.getElementById('statMaxWait').textContent=formatTime(maxWait);
+  document.getElementById('statMaxAttention').textContent=formatTime(maxAttention);
+  document.getElementById('statLastUpdate').textContent=formattedTime24;
+}
+
+// ==================== CHARTS ====================
+const ctxWait = document.getElementById('chartWait').getContext('2d');
+const ctxAttention = document.getElementById('chartAttention').getContext('2d');
+const ctxAdvanced = document.getElementById('chartAdvanced').getContext('2d');
+const fontFamily = 'Inter, sans-serif';
+
+let waitChart = new Chart(ctxWait, {
+  type:'line',
+  data:{labels:[],datasets:[{label:'Tiempo de Espera (seg)',data:[],borderColor:'#1e3a5f',backgroundColor:'rgba(30,58,95,0.18)',borderWidth:4,pointRadius:4,pointHoverRadius:5,pointBackgroundColor:'#fff',pointBorderColor:'#1e3a5f',fill:true,tension:0.35}]},
+  options:{responsive:true,plugins:{legend:{display:false},tooltip:{titleFont:{family:fontFamily},bodyFont:{family:fontFamily},padding:10}},animations:{y:{duration:1000,easing:'easeOutQuart'}},scales:{y:{beginAtZero:true,ticks:{color:'#333',font:{family:fontFamily}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{color:'#333',font:{family:fontFamily}},grid:{color:'rgba(0,0,0,0.05)'}}}}
+});
+
+let attentionChart = new Chart(ctxAttention,{
+  type:'bar',
+  data:{labels:[],datasets:[{label:'Tiempo de Atención (seg)',data:[],backgroundColor:'rgba(255,193,7,0.7)',borderColor:'#856404',borderWidth:2,borderRadius:6}]},
+  options:{responsive:true,plugins:{legend:{display:false},tooltip:{titleFont:{family:fontFamily},bodyFont:{family:fontFamily},padding:10}},animations:{y:{duration:1000,easing:'easeOutQuart'}},scales:{y:{beginAtZero:true,ticks:{color:'#333',font:{family:fontFamily}},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{color:'#333',font:{family:fontFamily}},grid:{color:'rgba(0,0,0,0.05)'}}}}
+});
+
+let advancedChart = new Chart(ctxAdvanced,{type:'bar',data:{labels:[],datasets:[]},options:{responsive:true,plugins:{legend:{display:true,position:'top'},title:{display:false}},scales:{y:{beginAtZero:true,ticks:{font:{family:fontFamily},color:'#333'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:fontFamily,size:12,weight:'500'},color:'#333',callback:function(v){const label=this.getLabelForValue(v);return label.length>15?label.slice(0,15)+'…':label;}}}}}});
+
+// ==================== ACTUALIZACIÓN DE CHARTS ====================
+function updateCharts(){
+  const labels = attended.map((p,i)=>`P${i+1}`);
+  const waits = attended.map(p=>p.waitTime);
+  const attentions = attended.map(p=>p.attentionTime);
+
+  waitChart.data.labels=labels;
+  waitChart.data.datasets[0].data=waits;
+  waitChart.update();
+
+  attentionChart.data.labels=labels;
+  attentionChart.data.datasets[0].data=attentions;
+  attentionChart.update();
+}
+
+function updateAdvancedChart() {
+  const mode = document.getElementById('chartViewMode').value;
+  let labels=[], datasets=[];
+
+  if(mode==='specialty'){
+    const specialties={};
+    attended.forEach(p=>{if(!specialties[p.specialty])specialties[p.specialty]={wait:[],attention:[]};specialties[p.specialty].wait.push(p.waitTime);specialties[p.specialty].attention.push(p.attentionTime);});
+    labels=Object.keys(specialties);
+    const avgWait = labels.map(s=>specialties[s].wait.reduce((a,b)=>a+b,0)/specialties[s].wait.length);
+    const avgAttention = labels.map(s=>specialties[s].attention.reduce((a,b)=>a+b,0)/specialties[s].attention.length);
+    datasets=[{label:'Promedio Espera (seg)',data:avgWait,backgroundColor:'rgba(255,193,7,0.7)',borderColor:'#ffc107',borderWidth:3,borderRadius:6},{label:'Promedio Atención (seg)',data:avgAttention,backgroundColor:'rgba(25,135,84,0.7)',borderColor:'#198754',borderWidth:3,borderRadius:6}];
+  } else {
+    const byHour={};
+    attended.forEach(p=>{const hour=p.callTime?p.callTime.split(':')[0]:'--';if(!byHour[hour])byHour[hour]={wait:[],attention:[]};byHour[hour].wait.push(p.waitTime);byHour[hour].attention.push(p.attentionTime);});
+    labels=Object.keys(byHour).sort();
+    const avgWait=labels.map(h=>byHour[h].wait.reduce((a,b)=>a+b,0)/byHour[h].wait.length);
+    const avgAttention=labels.map(h=>byHour[h].attention.reduce((a,b)=>a+b,0)/byHour[h].attention.length);
+    datasets=[{label:'Promedio Espera (seg)',data:avgWait,backgroundColor:'rgba(255,193,7,0.7)',borderColor:'#ffc107',borderWidth:3,borderRadius:6},{label:'Promedio Atención (seg)',data:avgAttention,backgroundColor:'rgba(13,110,253,0.7)',borderColor:'#0d6efd',borderWidth:3,borderRadius:6}];
+  }
+
+  advancedChart.data.labels=labels;
+  advancedChart.data.datasets=datasets;
+  advancedChart.update();
+}
+
+document.getElementById('chartViewMode').addEventListener('change',updateAdvancedChart);
+
+// ==================== CARD DINÁMICA ====================
+<!-- function showDynamicCard(type){ -->
+  <!-- const card = document.getElementById('dynamicCard'); -->
+  <!-- const list = document.getElementById('dynamicCardList'); -->
+  <!-- card.classList.remove('hidden'); -->
+  <!-- list.innerHTML=''; -->
+  <!-- let items = type==='attended'?attended:queue; -->
+  <!-- items.forEach(p=>{const div=document.createElement('div');div.className=type==='attended'?'attended-item':'queue-item';div.textContent=p.name;list.appendChild(div);}); -->
+<!-- } -->
+
+// ==================== FUNCIONES CARD DINÁMICA ====================
+const dynamicCard = document.getElementById('dynamicCard');
+const dynamicCardTableBody = document.getElementById('dynamicCardTableBody');
+const dynamicCardTitle = document.getElementById('dynamicCardTitle');
+const closeDynamicCard = document.getElementById('closeDynamicCard');
+
+closeDynamicCard.addEventListener('click', () => {
+  dynamicCard.classList.add('hidden');
+});
+
+function showDynamicCard(type) {
+  const list = type === 'attended' ? attended : queue;
+  if (!list || list.length === 0) {
+    alert('No hay pacientes para mostrar.');
+    return;
+  }
+
+  // Cambiar título según tipo
+  dynamicCardTitle.textContent = type === 'attended' ? 'Pacientes Atendidos' : 'Pacientes en Espera';
+
+  // Limpiar tabla
+  dynamicCardTableBody.innerHTML = '';
+
+  list.forEach(p => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${p.name} ${p.surname}</td>
+      <td>${p.dni}</td>
+      <td>${p.appointmentTime || '-'}</td>
+      <td>${p.callTime || '-'}</td>
+      <td>${p.endTime || '-'}</td>
+    `;
+    dynamicCardTableBody.appendChild(tr);
+  });
+
+  dynamicCard.classList.remove('hidden');
+}
+
+// Asociar botones de minicards
+document.getElementById('statTotal').addEventListener('click', () => showDynamicCard('attended'));
+document.getElementById('statQueue').addEventListener('click', () => showDynamicCard('queue'));
+
+
+
+// Botón cerrar
+closeDynamicCard.addEventListener('click',()=>{
+  dynamicCard.classList.add('hidden');
+});
+
+// ==================== INICIALIZACIÓN ====================
+let patientId=1;
+for(let i=0;i<5;i++) addToQueue(generatePatient(patientId++));
+setInterval(()=>addToQueue(generatePatient(patientId++)),60000);
+renderQueue();
+updateStats();
+updateCharts();
+updateAdvancedChart();
+
+document.addEventListener('DOMContentLoaded',()=>{
+  nextBtn.disabled=false;
+  finishBtn.disabled=true;
+});
+</script>
+
+
+
+</body>
+</html>

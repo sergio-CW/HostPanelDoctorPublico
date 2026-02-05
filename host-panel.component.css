@@ -1,0 +1,57 @@
+.host-container {
+  max-width: 700px;
+  margin: 0 auto;
+  background: #f4f6f8;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+.current-call {
+  background-color: #e3f2fd;
+  border: 1px solid #90caf9;
+  padding: 1rem;
+  border-radius: 8px;
+}
+
+.patient-card {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.queue ul {
+  list-style: none;
+  padding: 0;
+}
+
+.queue li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+}
+
+.btn {
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: #1976d2;
+  color: white;
+}
+
+.btn-danger {
+  background-color: #d32f2f;
+  color: white;
+}
+
+.no-current {
+  color: #757575;
+}
